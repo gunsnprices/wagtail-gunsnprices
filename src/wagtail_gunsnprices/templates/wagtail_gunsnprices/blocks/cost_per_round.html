@@ -1,0 +1,12 @@
+{% comment %}Context: value (the StructValue), cpr (CostPerRound: title, price, rounds, cost_per_round, caliber, *_display){% endcomment %}
+<div class="gnp-cost-per-round">
+  <table class="gnp-cost-per-round__table">
+    <tbody>
+      {% if cpr.title %}<tr><th scope="row">Ammo</th><td>{{ cpr.title }}</td></tr>{% endif %}
+      {% if cpr.caliber %}<tr><th scope="row">Caliber</th><td>{% if cpr.caliber.url %}<a href="{{ cpr.caliber.url }}">{{ cpr.caliber.name }}</a>{% else %}{{ cpr.caliber.name }}{% endif %}</td></tr>{% endif %}
+      <tr><th scope="row">Price</th><td>{{ cpr.price_display }}</td></tr>
+      <tr><th scope="row">Rounds</th><td>{{ cpr.rounds_display }}</td></tr>
+      <tr><th scope="row">Cost per round</th><td><strong>{{ cpr.cost_per_round_display }}</strong></td></tr>
+    </tbody>
+  </table>
+</div>

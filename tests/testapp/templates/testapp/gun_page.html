@@ -1,0 +1,11 @@
+{% load wagtailcore_tags %}<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>{{ page.title }}</title></head>
+<body>
+<h1>{{ page.title }}</h1>
+{% if page.favorite_caliber %}<p class="favorite">{{ page.get_favorite_caliber_display }}</p>{% endif %}
+{% for block in page.body %}
+  {% if block.block_type == "caliber" %}<p class="caliber-choice">{{ block.value }}</p>{% else %}{% include_block block %}{% endif %}
+{% endfor %}
+</body>
+</html>

@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: py${{ matrix.python }} / Django ${{ matrix.django }} / Wagtail ${{ matrix.wagtail }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { python: "3.9", django: "4.2", wagtail: "6.4" }
+          - { python: "3.12", django: "5.2", wagtail: "6.4" }
+          - { python: "3.12", django: "5.2", wagtail: "7.4" }
+          - { python: "3.13", django: "5.2", wagtail: "7.4" }
+          - { python: "3.13", django: "6.1", wagtail: "8.1" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e . "Django~=${{ matrix.django }}.0" "wagtail~=${{ matrix.wagtail }}.0"
+      - run: pip list | grep -iE '^(django|wagtail|gunsnprices) '
+      - run: python runtests.py
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install build twine
+      - run: python -m build
+      - run: twine check dist/*

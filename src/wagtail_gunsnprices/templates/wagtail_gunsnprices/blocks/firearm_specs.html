@@ -1,0 +1,14 @@
+{% comment %}Context: value (the StructValue), specs (FirearmSpecs: title, info, rows of SpecRow: label, value, url){% endcomment %}
+<div class="gnp-firearm-specs">
+  <table class="gnp-firearm-specs__table">
+    <caption class="gnp-firearm-specs__title">{{ specs.title }}</caption>
+    <tbody>
+      {% for row in specs.rows %}
+      <tr class="gnp-firearm-specs__row gnp-firearm-specs__row--{{ row.key }}">
+        <th scope="row">{{ row.label }}</th>
+        <td>{% if row.url %}<a href="{{ row.url }}">{{ row.value }}</a>{% else %}{{ row.value }}{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

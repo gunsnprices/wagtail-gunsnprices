@@ -1,0 +1,22 @@
+{% comment %}Context: value (the StructValue), rows (list of CaliberRow: name, type, type_label, url){% endcomment %}
+<div class="gnp-caliber-table">
+  {% if value.heading %}<h3 class="gnp-caliber-table__heading">{{ value.heading }}</h3>{% endif %}
+  <table class="gnp-caliber-table__table">
+    <thead>
+      <tr>
+        <th scope="col">Caliber</th>
+        {% if value.show_type %}<th scope="col">Type</th>{% endif %}
+        {% if value.link_prices %}<th scope="col">Prices</th>{% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>{{ row.name }}</td>
+        {% if value.show_type %}<td>{{ row.type_label }}</td>{% endif %}
+        {% if value.link_prices %}<td>{% if row.url %}<a href="{{ row.url }}">Compare prices</a>{% endif %}</td>{% endif %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
